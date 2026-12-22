@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4e8c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Directorio">
+  <meta name="format-detection" content="telephone=no">
+  <title>Directorio de funcionarios</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.9 10.6l4.8 4.8 1.4-1.4-4.8-4.8A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>
+      <input id="q" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             placeholder="Buscar: apellido nombre, cargo, área, celular, correo, MO4…" aria-label="Buscar funcionario" autofocus>
+      <button id="clear" class="icon-btn" title="Limpiar (Esc)" aria-label="Limpiar búsqueda" hidden>&times;</button>
+    </div>
+    <div class="toolbar">
+      <span id="count" class="count" aria-live="polite"></span>
+      <button id="reload" class="btn" title="Volver a leer el Excel">&#x21bb; Recargar Excel</button>
+      <button id="pick" class="btn btn-ghost" title="Elegir otro archivo o nueva ubicación">Cambiar archivo…</button>
+      <input id="file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="results" aria-label="Resultados">
+      <div id="empty-state" class="empty-state" hidden>
+        <h1>Directorio de funcionarios</h1>
+        <p>Abre tu archivo de Excel del directorio. Se guarda solo en este dispositivo y la app funciona sin internet.</p>
+        <button id="pick-big" class="btn btn-primary">Abrir archivo Excel (.xlsx)</button>
+        <p class="hint">También puedes arrastrar el archivo a esta ventana.</p>
+      </div>
+      <table id="table" class="table" hidden>
+        <thead>
+          <tr><th>Nombres</th><th>Cargo</th><th class="col-dept">Departamento</th><th>Celular / Teléfono</th><th class="col-mail">Correo</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p id="no-results" class="no-results" hidden></p>
+    </section>
+
+    <aside id="detail" class="detail" aria-label="Detalle del funcionario">
+      <div class="detail-placeholder">Selecciona un funcionario para ver sus datos.</div>
+    </aside>
+  </main>
+
+  <footer class="statusbar">
+    <span id="status"></span>
+    <span class="keys"><kbd>↑</kbd><kbd>↓</kbd> navegar · <kbd>Enter</kbd> copiar celular · <kbd>Esc</kbd> limpiar · <kbd>Ctrl</kbd>+<kbd>K</kbd> buscar</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="drop" class="drop" hidden>Suelta el archivo .xlsx aquí</div>
+
+  <script src="js/search.js"></script>
+  <script src="js/xlsx.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
